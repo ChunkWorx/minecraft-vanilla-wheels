@@ -237,7 +237,7 @@ where all three were seen working. Nobody else has used them yet.
 
 
 For Rusty's underground garage under his house (built first in a lab copy of his world,
-`minecraft mods/tools/lab-server`, generators in its `garage/`), on his "Apply it to the real world now":
+`chunkworx/tools/lab-server`, generators in its `garage/`), on his "Apply it to the real world now":
 - **Vehicle Sensor** (D-0035): full power, strongly, while any vehicle is within its range (a cube,
   1..32, default 8, clicked through 2/4/8/12/16/20/24/32); looks every 2 ticks, lets go half a second
   after. Rusty: "range based and not 'tripwire' based"; the tripwire built first is gone.
