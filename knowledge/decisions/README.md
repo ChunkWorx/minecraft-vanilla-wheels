@@ -92,3 +92,5 @@ tags: [index]
 - [D-0046](D-0046.md): The lift builds, keeps and lets go of a body bigger than its deck: its own posts are no obstacle to Build, the vehicle docked here is the deck's wherever its centre is, and a protocol's `leavingTheLift` (an aircraft's climb) lets go besides the throttle, the server following a player's client off the spot. The lift had refused to build a Chinook since 1.17.0.
 
 - [D-0047](D-0047.md): A vehicle may jump as a horse does (the game's `PlayerRideableJumping`, its jump bar and numbers; the jump key never drifts on it), lean as a two-wheeler does (upright, into turns, onto its stand parked), and move parts of its own mesh (wheels that roll, a fork that steers with its wheel in it, a stand that folds); a body in the air meets walls from its own height. For the Scrambler and the Iron Horse.
+
+- [D-0048](D-0048.md): A vehicle carries six hit boxes beyond its body (`MAX_PARTS`), not four: the Huey names five and its tail fin's was dropped, with a warning at every load. The part count is on the wire: network 11.

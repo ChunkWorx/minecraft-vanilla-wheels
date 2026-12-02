@@ -248,8 +248,12 @@ public class Vehicle extends VehicleEntity implements HasCustomInventoryScreen, 
     private final float[] lid = new float[8];
     private final float[] lidO = new float[8];
     private long lootTableSeed;
-    /** The most hit boxes a profile may add beyond the body's own square. */
-    public static final int MAX_PARTS = 4;
+    /**
+     * The most hit boxes a profile may add beyond the body's own square: six, the Huey's five and one
+     * spare (D-0048; four dropped its tail fin). Every vehicle carries this many part entities and the
+     * client numbers them as the server does, so a change here is a network change.
+     */
+    public static final int MAX_PARTS = 6;
     /**
      * The extra hit boxes, made with the entity so their ids follow its own
      * on both sides (the dragon's rule), configured once the profile is

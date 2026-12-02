@@ -494,7 +494,7 @@ and it is mirrored once at load, vectors and angles with it; a Blockbench model 
   "texture": "trailblazer:textures/entity/trailblazer.png",   // optional: a .bbmodel carries its own
   "scale": 0.0625, "handedness": "right",
   "body": {"width": 2.75, "length": 5.4, "height": 1.9,
-           "parts": [{"at": [0, 3, 21], "width": 2.75, "height": 1.55}]},   // hit boxes
+           "parts": [{"at": [0, 3, 21], "width": 2.75, "height": 1.55}]},   // hit boxes, at most six
   "seats": [{"at": [-8, 10, 10], "driver": true, "eye": [0, 22, 14]}, {"at": [8, 10, 10]}],   // eye: where the rider's eye goes, the body still drawn at "at" (optional)
   "wheels": {"radius": 12, "positions": [{"forward": 24, "right": -16, "steers": true}, {"forward": -23, "right": 16}]},   // "up" defaults to the radius: a wheel on the ground; "drawn": false makes them skids or feet (1.12.0)
   "engine": {"max_speed": 0.9, "acceleration": 0.02, "reverse_speed": 0.3, "brake": 0.05, "drag": 0.01},

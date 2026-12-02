@@ -362,6 +362,31 @@ public final class VehicleGameTests {
         helper.succeed();
     }
 
+    /** A profile with as many hit boxes as a vehicle has parts (the Huey had five and four were kept): every one is configured, the last stands at the tail, and a blow there wears the body. */
+    @GameTest(template = "runway", timeoutTicks = 40)
+    public void everyHitBoxUpToTheMostIsUsedTheTailsToo(GameTestHelper helper) {
+        layFloor(helper);
+        Vec3 at = helper.absoluteVec(new Vec3(7.5, FLOOR, 7.5));
+        Vehicle v = Vehicle.create(helper.getLevel(), ResourceLocation.fromNamespaceAndPath("vanillawheels_gametest", "box_tail"), at, -90.0f);
+        helper.assertTrue(v != null, "the six-box profile is registered");
+        helper.assertValueEqual(v.profile().body().parts().size(), Vehicle.MAX_PARTS, "the profile names as many boxes as there are parts");
+        helper.getLevel().addFreshEntity(v);
+        helper.runAfterDelay(2, () -> {
+            for (int i = 0; i < Vehicle.MAX_PARTS; i++) {
+                Vehicle.Part part = (Vehicle.Part) v.getParts()[i];
+                helper.assertTrue(part.box() != null && part.isPickable() && part.getBbWidth() > 0.9f, "box " + (i + 1) + " is configured");
+            }
+            Vehicle.Part tail = (Vehicle.Part) v.getParts()[Vehicle.MAX_PARTS - 1];
+            double behind = v.position().subtract(tail.position()).dot(Vec3.directionFromRotation(0.0f, v.getYRot()));
+            helper.assertTrue(Math.abs(behind - 76.0 / 16.0) < 0.1, "the last box stands at the tail, 4.75 behind: " + behind);
+            net.minecraft.world.entity.monster.Zombie zombie = EntityType.ZOMBIE.create(helper.getLevel());
+            helper.assertTrue(zombie != null, "a zombie");
+            helper.assertTrue(tail.hurt(helper.getLevel().damageSources().mobAttack(zombie), 1.0f), "a blow on the tail lands");
+            helper.assertValueEqual(v.condition(), 8000, "and wears the body");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = "runway", timeoutTicks = 20)
     public void anOldWrenchLoadsAsAnIronIngot(GameTestHelper helper) {
         net.minecraft.nbt.CompoundTag old = new net.minecraft.nbt.CompoundTag();

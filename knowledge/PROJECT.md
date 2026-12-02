@@ -7,6 +7,15 @@ tags: [overview]
 
 # Vanilla Wheels
 
+## 1.19.1 — built 2026-12-02, not released (six hit boxes; D-0048)
+
+From the server's log: `huey:huey names 5 hit boxes; only 4 are used` at every Huey load. A vehicle
+had four part entities, so the Huey's fifth box, over the tail fin, was dropped and its tail could not
+be clicked or hit. `MAX_PARTS` is 6; the part count is on the wire, so network 11. Gate: 155 GameTests
+(1 new, failed on 4 first), JUnit green; the Huey's 6 GameTests pass on it with no warning. Rotorcraft
+(37) and Submersibles (23) GameTests pass, but on their own pinned VW jars, not this one. Booth not run
+(nothing drawn changes). Waits on Rusty's go.
+
 ## 1.19.0 — released 2026-10-24 in pack 1.93.0 (two wheels and a horse's jump; D-0047)
 
 Rusty, 2026-10-23: two motorcycles for the roster, "they jump exactly as a ridden horse does, same
